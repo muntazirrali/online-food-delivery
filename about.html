@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – QuickBite Food Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">Quick<span>Bite</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="track.html">Track Order</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="order-btn" onclick="window.location.href='menu.html'">Order Now</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ABOUT HERO -->
+<section class="about-hero section-pad" style="padding-top:120px">
+  <div class="container">
+    <div class="about-hero-inner">
+      <div class="about-hero-text">
+        <p class="section-tag">Our Story</p>
+        <h1>We Deliver <span style="color:var(--primary)">Happiness</span>, One Meal at a Time</h1>
+        <p>QuickBite was founded in 2024 in Rawalpindi with one simple mission: make delicious food accessible to everyone, fast. We bridge the gap between great local restaurants and hungry customers — all within 30 minutes.</p>
+        <p>From a small startup to serving over 10,000 happy customers, our journey has been driven by a passion for food, technology, and community. We partner with the best local restaurants to bring authentic flavors right to your door.</p>
+        <a href="menu.html" class="btn-primary" style="margin-top:24px">Explore Our Menu <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="about-hero-img">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="About QuickBite"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section-pad alt-bg">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center">
+      <div style="padding:32px;background:#fff;border-radius:16px;border:2px solid var(--border)">
+        <div style="font-size:2.5rem;font-weight:900;color:var(--primary);font-family:'Playfair Display',serif">10K+</div>
+        <p style="color:var(--text-light);margin-top:8px;font-weight:500">Happy Customers</p>
+      </div>
+      <div style="padding:32px;background:#fff;border-radius:16px;border:2px solid var(--border)">
+        <div style="font-size:2.5rem;font-weight:900;color:var(--primary);font-family:'Playfair Display',serif">50+</div>
+        <p style="color:var(--text-light);margin-top:8px;font-weight:500">Partner Restaurants</p>
+      </div>
+      <div style="padding:32px;background:#fff;border-radius:16px;border:2px solid var(--border)">
+        <div style="font-size:2.5rem;font-weight:900;color:var(--primary);font-family:'Playfair Display',serif">30 min</div>
+        <p style="color:var(--text-light);margin-top:8px;font-weight:500">Avg. Delivery Time</p>
+      </div>
+      <div style="padding:32px;background:#fff;border-radius:16px;border:2px solid var(--border)">
+        <div style="font-size:2.5rem;font-weight:900;color:var(--primary);font-family:'Playfair Display',serif">4.9⭐</div>
+        <p style="color:var(--text-light);margin-top:8px;font-weight:500">Average Rating</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">The People Behind QuickBite</p>
+      <h2>Meet Our <span>Team</span></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨‍💼</div>
+        <h3>Syed Lutf E Ali Kazmi</h3>
+        <p style="color:var(--primary);font-weight:600;margin-bottom:8px">Founder & Developer</p>
+        <p>Passionate about food tech and building seamless digital experiences for food lovers in Rawalpindi.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍🍳</div>
+        <h3>Ayesha Malik</h3>
+        <p style="color:var(--primary);font-weight:600;margin-bottom:8px">Head of Restaurant Relations</p>
+        <p>Curates the best local restaurant partners and ensures quality standards across all menus.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🏍️</div>
+        <h3>Usman Ahmed</h3>
+        <p style="color:var(--primary);font-weight:600;margin-bottom:8px">Delivery Operations Manager</p>
+        <p>Manages our fleet of delivery riders to ensure every order arrives on time and in perfect condition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section-pad alt-bg">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">What We Stand For</p>
+      <h2>Our Core <span>Values</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">⚡</div>
+        <h3>Speed & Reliability</h3>
+        <p>We promise delivery in under 30 minutes. Our logistics system is built to be fast, reliable, and consistent every single time.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🍽️</div>
+        <h3>Quality First</h3>
+        <p>We partner only with restaurants that meet our hygiene and quality standards, so every meal you receive is fresh and delicious.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">❤️</div>
+        <h3>Community Love</h3>
+        <p>We support local businesses and restaurants in Rawalpindi, helping them grow while giving customers more variety.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔒</div>
+        <h3>Safe Payments</h3>
+        <p>All transactions are secure and encrypted. We support cash on delivery and digital payment methods.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">📞</div>
+        <h3>24/7 Support</h3>
+        <p>Our customer support team is always available to help you with any issue, any time of the day or night.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🌿</div>
+        <h3>Eco-Friendly</h3>
+        <p>We use biodegradable packaging and encourage our restaurant partners to reduce plastic usage for a greener Rawalpindi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Quick<span>Bite</span></a>
+        <p>Hot food, fast delivery. Serving Rawalpindi with love since 2024.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Rawalpindi, Pakistan</p>
+        <p><i class="fas fa-phone"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> aleyyykazmixx@gmail.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 QuickBite. Developed by <strong>Syed Lutf E Ali Kazmi</strong> | Rawalpindi</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuickBite – Food Delivered Fast</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0a0a0f;
+      --bg2:      #101018;
+      --bg3:      #16161f;
+      --card:     #1a1a26;
+      --border:   rgba(255,255,255,0.07);
+      --accent:   #ff5c1a;
+      --accent2:  #ff8c42;
+      --gold:     #ffd166;
+      --text:     #f0eee8;
+      --muted:    #7a7a9a;
+      --green:    #2ecc71;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s ease, width 0.25s, height 0.25s, opacity 0.2s;
+      opacity: 0.5;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(10,10,15,0.7);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.6rem;
+      letter-spacing: -0.03em;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem; letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff; border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500;
+      cursor: none; transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--accent2); transform: scale(1.04); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 10rem 5vw 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(255,92,26,0.18) 0%, transparent 70%);
+      top: -100px; right: -200px;
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,209,102,0.09) 0%, transparent 70%);
+      bottom: 0; left: 10%;
+      pointer-events: none;
+    }
+    .hero-content { max-width: 650px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,92,26,0.12);
+      border: 1px solid rgba(255,92,26,0.3);
+      padding: 0.35rem 1rem;
+      border-radius: 50px; font-size: 0.8rem;
+      color: var(--accent2); margin-bottom: 1.8rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted); font-size: 1.1rem; line-height: 1.7;
+      max-width: 500px; margin-bottom: 2.5rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 500;
+      cursor: none;
+      box-shadow: 0 0 40px rgba(255,92,26,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(255,92,26,0.5); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text); border: 1px solid var(--border);
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; cursor: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: rgba(255,92,26,0.06); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label { color: var(--muted); font-size: 0.82rem; margin-top: 0.2rem; }
+
+    /* Floating food emoji */
+    .float-items { position: absolute; right: 5vw; top: 50%; transform: translateY(-50%); }
+    .food-ring {
+      width: 460px; height: 460px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,92,26,0.25);
+      position: relative;
+      animation: spin 25s linear infinite;
+    }
+    .food-ring2 {
+      width: 320px; height: 320px;
+      border: 1px dashed rgba(255,209,102,0.15);
+      border-radius: 50%;
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      animation: spin 18s linear infinite reverse;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .food-emoji {
+      position: absolute;
+      font-size: 2.8rem;
+      animation: spin 25s linear infinite reverse;
+    }
+    .food-emoji:nth-child(1) { top: -30px; left: 50%; transform: translateX(-50%); }
+    .food-emoji:nth-child(2) { top: 50%; right: -30px; transform: translateY(-50%); }
+    .food-emoji:nth-child(3) { bottom: -30px; left: 50%; transform: translateX(-50%); }
+    .food-emoji:nth-child(4) { top: 50%; left: -30px; transform: translateY(-50%); }
+    .center-dish {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-size: 7rem; z-index: 2;
+      filter: drop-shadow(0 0 40px rgba(255,92,26,0.5));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translate(-50%,-50%) translateY(0)} 50%{transform:translate(-50%,-50%) translateY(-15px)} }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 6rem 5vw; position: relative; }
+    .section-label {
+      font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.8rem; font-weight: 500;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; max-width: 480px; line-height: 1.7; }
+
+    /* ─── CATEGORIES ─── */
+    .categories { background: var(--bg2); }
+    .cat-grid {
+      display: flex; gap: 1rem; overflow-x: auto;
+      padding-bottom: 0.5rem; margin-top: 3rem;
+      scrollbar-width: none;
+    }
+    .cat-grid::-webkit-scrollbar { display: none; }
+    .cat-card {
+      flex: 0 0 130px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.8rem 1rem;
+      text-align: center;
+      cursor: none;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+    .cat-card:hover {
+      border-color: var(--accent);
+      background: rgba(255,92,26,0.07);
+      transform: translateY(-4px);
+    }
+    .cat-icon { font-size: 2.4rem; margin-bottom: 0.7rem; }
+    .cat-name { font-size: 0.82rem; color: var(--muted); }
+    .cat-count { font-size: 0.72rem; color: var(--accent); margin-top: 0.2rem; }
+
+    /* ─── POPULAR DISHES ─── */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .dish-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      cursor: none;
+    }
+    .dish-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,92,26,0.4);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .dish-img {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      position: relative; overflow: hidden;
+    }
+    .dish-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(255,92,26,0.9);
+      color: #fff; font-size: 0.7rem;
+      padding: 0.2rem 0.6rem; border-radius: 50px;
+    }
+    .dish-body { padding: 1.2rem 1.4rem 1.4rem; }
+    .dish-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 1.05rem; margin-bottom: 0.3rem;
+    }
+    .dish-meta {
+      display: flex; align-items: center; gap: 0.8rem;
+      color: var(--muted); font-size: 0.8rem; margin-bottom: 1rem;
+    }
+    .dish-rating { color: var(--gold); }
+    .dish-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .dish-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem; font-weight: 800; color: var(--accent);
+    }
+    .add-btn {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none; border-radius: 50%;
+      color: #fff; font-size: 1.3rem;
+      cursor: none; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .add-btn:hover { transform: scale(1.15); box-shadow: 0 0 20px rgba(255,92,26,0.5); }
+
+    /* ─── HOW IT WORKS ─── */
+    .how { background: var(--bg3); }
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .step {
+      position: relative; padding: 2rem 1.8rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .step:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .step-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 4rem; font-weight: 800;
+      color: rgba(255,92,26,0.1);
+      position: absolute; top: 1rem; right: 1.5rem;
+    }
+    .step-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem;
+    }
+    .step-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+    .step-connector {
+      position: absolute; top: 50%; right: -1rem;
+      width: 2rem; height: 2px; background: var(--border);
+      display: none;
+    }
+
+    /* ─── RESTAURANTS ─── */
+    .rest-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .rest-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; overflow: hidden; cursor: none;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .rest-card:hover { transform: translateY(-5px); border-color: rgba(255,92,26,0.4); }
+    .rest-banner {
+      height: 120px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; position: relative;
+    }
+    .rest-open {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(46,204,113,0.9); color: #fff;
+      font-size: 0.68rem; padding: 0.2rem 0.6rem; border-radius: 50px;
+    }
+    .rest-body { padding: 1.2rem 1.4rem; }
+    .rest-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .rest-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .rest-tag {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.72rem;
+      padding: 0.15rem 0.6rem; border-radius: 50px;
+    }
+    .rest-meta { display: flex; gap: 1.2rem; color: var(--muted); font-size: 0.8rem; }
+    .rest-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+    /* ─── OFFERS ─── */
+    .offers { background: var(--bg2); }
+    .offers-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .offer-card {
+      border-radius: 24px; padding: 2rem;
+      position: relative; overflow: hidden; cursor: none;
+      transition: transform 0.25s;
+    }
+    .offer-card:hover { transform: scale(1.02); }
+    .offer-card.orange {
+      background: linear-gradient(135deg, #ff5c1a, #ff9a56);
+    }
+    .offer-card.dark {
+      background: linear-gradient(135deg, #1a1a2e, #2a2a4a);
+      border: 1px solid var(--border);
+    }
+    .offer-card.gold {
+      background: linear-gradient(135deg, #3d2b00, #7a5500);
+      border: 1px solid rgba(255,209,102,0.2);
+    }
+    .offer-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .offer-tag {
+      display: inline-block; background: rgba(255,255,255,0.2);
+      color: #fff; font-size: 0.72rem; padding: 0.2rem 0.7rem;
+      border-radius: 50px; margin-bottom: 0.8rem;
+    }
+    .offer-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 800; margin-bottom: 0.4rem;
+    }
+    .offer-desc { font-size: 0.88rem; opacity: 0.8; margin-bottom: 1.2rem; }
+    .offer-code {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px dashed rgba(255,255,255,0.4);
+      padding: 0.4rem 1rem; border-radius: 8px;
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      letter-spacing: 0.1em; font-size: 0.95rem;
+    }
+    .offer-bg-emoji {
+      position: absolute; bottom: -10px; right: -10px;
+      font-size: 7rem; opacity: 0.15;
+    }
+
+    /* ─── APP DOWNLOAD ─── */
+    .app-section {
+      display: flex; align-items: center; gap: 5rem;
+      flex-wrap: wrap;
+    }
+    .app-content { flex: 1; min-width: 280px; }
+    .app-visual {
+      flex: 0 0 320px;
+      display: flex; justify-content: center;
+    }
+    .phone-mockup {
+      width: 220px; height: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      position: relative;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 60px rgba(255,92,26,0.1);
+      overflow: hidden;
+      animation: float 3s ease-in-out infinite;
+    }
+    .phone-notch {
+      width: 80px; height: 22px;
+      background: var(--bg);
+      border-radius: 0 0 14px 14px;
+      margin: 0 auto; position: relative; top: 0; left: 50%; transform: translateX(-50%);
+    }
+    .phone-screen {
+      padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .phone-row {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px; height: 50px;
+      display: flex; align-items: center; padding: 0 0.8rem; gap: 0.6rem;
+    }
+    .phone-dot { width: 28px; height: 28px; border-radius: 50%; }
+    .phone-lines { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .phone-line { height: 7px; background: rgba(255,255,255,0.1); border-radius: 4px; }
+    .phone-line.short { width: 60%; }
+    .phone-cta-bar {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 12px; height: 42px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 600; color: #fff;
+    }
+    .app-store-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+    .store-btn {
+      display: flex; align-items: center; gap: 0.8rem;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 0.8rem 1.5rem; border-radius: 14px;
+      cursor: none; transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none; color: var(--text);
+    }
+    .store-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .store-icon { font-size: 1.8rem; }
+    .store-text-sub { font-size: 0.65rem; color: var(--muted); }
+    .store-text-main { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 4rem 5vw 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand .logo { font-size: 1.4rem; margin-bottom: 0.8rem; display: block; }
+    .footer-brand p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; max-width: 260px; }
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 0.9rem; margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col a {
+      color: var(--muted); text-decoration: none; font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { color: var(--muted); font-size: 0.82rem; }
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-btn {
+      width: 36px; height: 36px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; cursor: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .social-btn:hover { border-color: var(--accent); background: rgba(255,92,26,0.1); }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      background: var(--accent);
+      padding: 0.7rem 0; overflow: hidden;
+    }
+    .ticker {
+      display: flex; gap: 3rem; white-space: nowrap;
+      animation: ticker 20s linear infinite;
+    }
+    .ticker-item { font-size: 0.82rem; font-weight: 500; color: #fff; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* BG patterns */
+    .bg-grid {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    @media (max-width: 900px) {
+      .float-items { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .app-section { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Quick<span>Bite</span></div>
+    <ul class="nav-links">
+      <li><a href="#categories">Menu</a></li>
+      <li><a href="#restaurants">Restaurants</a></li>
+      <li><a href="#offers">Offers</a></li>
+      <li><a href="#app">App</a></li>
+    </ul>
+    <button class="nav-cta">Order Now →</button>
+  </nav>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" style="margin-top:65px;">
+    <div class="ticker">
+      <span class="ticker-item">🍕 Free delivery on first order</span>
+      <span class="ticker-item">⚡ 20-min delivery guarantee</span>
+      <span class="ticker-item">🍔 500+ restaurants</span>
+      <span class="ticker-item">🎁 Use code QUICKBITE20 for 20% off</span>
+      <span class="ticker-item">⭐ Rated 4.9 by 100k+ customers</span>
+      <span class="ticker-item">🍕 Free delivery on first order</span>
+      <span class="ticker-item">⚡ 20-min delivery guarantee</span>
+      <span class="ticker-item">🍔 500+ restaurants</span>
+      <span class="ticker-item">🎁 Use code QUICKBITE20 for 20% off</span>
+      <span class="ticker-item">⭐ Rated 4.9 by 100k+ customers</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Now delivering in 50+ cities
+      </div>
+      <h1>Food You Love,<br/><span class="highlight">Delivered Fast.</span></h1>
+      <p class="hero-sub">From local favorites to gourmet kitchens — QuickBite brings the best food to your door in minutes, not hours.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Explore Menu 🍽️</button>
+        <button class="btn-ghost">Watch How It Works</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Restaurants</div>
+        </div>
+        <div>
+          <div class="stat-num">20 min</div>
+          <div class="stat-label">Avg. Delivery</div>
+        </div>
+        <div>
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">App Rating</div>
+        </div>
+      </div>
+    </div>
+    <div class="float-items">
+      <div class="food-ring">
+        <span class="food-emoji">🍕</span>
+        <span class="food-emoji">🍜</span>
+        <span class="food-emoji">🥗</span>
+        <span class="food-emoji">🍣</span>
+        <div class="food-ring2"></div>
+      </div>
+      <div class="center-dish">🍔</div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="section-label">Browse By Type</div>
+    <h2 class="section-title reveal">What Are You<br/>Craving Today?</h2>
+    <p class="section-sub reveal">Pick your favorite food style and we'll find the best spots near you.</p>
+    <div class="cat-grid reveal">
+      <div class="cat-card"><div class="cat-icon">🍕</div><div class="cat-name">Pizza</div><div class="cat-count">48 spots</div></div>
+      <div class="cat-card"><div class="cat-icon">🍔</div><div class="cat-name">Burgers</div><div class="cat-count">65 spots</div></div>
+      <div class="cat-card"><div class="cat-icon">🍣</div><div class="cat-name">Sushi</div><div class="cat-count">32 spots</div></div>
+      <div class="cat-card"><div class="cat-icon">🌮</div><div class="cat-name">Tacos</div><div class="cat-count">27 spots</div></div>
+      <div class="cat-card"><div class="cat-icon">🍜</div><div class="cat-name">Noodles</div><div class="cat-count">41 spots</div></div>
+      <div class="cat-card"><div class="cat-icon">🥗</div><div class="cat-name">Salads</div><div class="cat-count">22 spots</div></div>
+      <div class="cat-card"><div class="cat-icon">🍛</div><div class="cat-name">Curry</div><div class="cat-count">36 spots</div></div>
+      <div class="cat-card"><div class="cat-icon">🧁</div><div class="cat-name">Desserts</div><div class="cat-count">19 spots</div></div>
+      <div class="cat-card"><div class="cat-icon">🥤</div><div class="cat-name">Drinks</div><div class="cat-count">55 spots</div></div>
+    </div>
+  </section>
+
+  <!-- POPULAR DISHES -->
+  <section id="dishes" style="background:var(--bg);">
+    <div class="section-label">Trending Right Now</div>
+    <h2 class="section-title reveal">Popular Dishes</h2>
+    <p class="section-sub reveal">Handpicked by our community — the most ordered meals this week.</p>
+    <div class="dishes-grid reveal">
+      <div class="dish-card">
+        <div class="dish-img" style="background:linear-gradient(135deg,#1a0a00,#2a1200);">
+          🍕 <div class="dish-tag">🔥 Bestseller</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Spicy Margherita Pizza</div>
+          <div class="dish-meta"><span class="dish-rating">★ 4.8</span><span>• 22 min</span><span>• 580 cal</span></div>
+          <div class="dish-footer"><span class="dish-price">$14.99</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img" style="background:linear-gradient(135deg,#001a0a,#00280f);">
+          🍔 <div class="dish-tag">🆕 New</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Truffle Smash Burger</div>
+          <div class="dish-meta"><span class="dish-rating">★ 4.9</span><span>• 18 min</span><span>• 720 cal</span></div>
+          <div class="dish-footer"><span class="dish-price">$16.50</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img" style="background:linear-gradient(135deg,#0a001a,#160028);">
+          🍣 <div class="dish-tag">🐟 Fresh</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Dragon Roll Platter</div>
+          <div class="dish-meta"><span class="dish-rating">★ 4.7</span><span>• 30 min</span><span>• 490 cal</span></div>
+          <div class="dish-footer"><span class="dish-price">$22.00</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img" style="background:linear-gradient(135deg,#1a1200,#2a1e00);">
+          🍜 <div class="dish-tag">⭐ Top Pick</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Tonkotsu Ramen Bowl</div>
+          <div class="dish-meta"><span class="dish-rating">★ 4.9</span><span>• 25 min</span><span>• 640 cal</span></div>
+          <div class="dish-footer"><span class="dish-price">$13.99</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img" style="background:linear-gradient(135deg,#001218,#001e28);">
+          🌮<div class="dish-tag">🌶️ Spicy</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Street Birria Tacos</div>
+          <div class="dish-meta"><span class="dish-rating">★ 4.8</span><span>• 15 min</span><span>• 550 cal</span></div>
+          <div class="dish-footer"><span class="dish-price">$11.50</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img" style="background:linear-gradient(135deg,#180018,#280028);">
+          🧁<div class="dish-tag">🍬 Sweet</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Red Velvet Cupcakes</div>
+          <div class="dish-meta"><span class="dish-rating">★ 4.6</span><span>• 20 min</span><span>• 320 cal</span></div>
+          <div class="dish-footer"><span class="dish-price">$8.99</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="bg-grid"></div>
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title reveal">How QuickBite Works</h2>
+    <p class="section-sub reveal">From craving to doorstep in four simple steps.</p>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">📍</div>
+        <div class="step-title">Set Your Location</div>
+        <div class="step-desc">Enter your address and we'll show you all the restaurants delivering to your area right now.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">🍽️</div>
+        <div class="step-title">Browse & Choose</div>
+        <div class="step-desc">Explore menus from hundreds of local spots. Filter by cuisine, rating, delivery time, or price.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">💳</div>
+        <div class="step-title">Quick Checkout</div>
+        <div class="step-desc">Secure, one-tap payment with saved cards, Apple Pay, Google Pay, or cash on delivery.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-icon">🛵</div>
+        <div class="step-title">Track & Enjoy</div>
+        <div class="step-desc">Watch your order in real-time on the map. Our riders average 20 minutes — we guarantee it.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESTAURANTS -->
+  <section id="restaurants" style="background:var(--bg);">
+    <div class="section-label">Local Favorites</div>
+    <h2 class="section-title reveal">Top Restaurants Near You</h2>
+    <p class="section-sub reveal">Handpicked spots with the highest ratings and fastest delivery times.</p>
+    <div class="rest-grid reveal">
+      <div class="rest-card">
+        <div class="rest-banner" style="background:linear-gradient(135deg,#1a0500,#2d0d00);">🍕<div class="rest-open">Open Now</div></div>
+        <div class="rest-body">
+          <div class="rest-name">Napoli's Artisan Pizza</div>
+          <div class="rest-tags"><span class="rest-tag">Italian</span><span class="rest-tag">Pizza</span><span class="rest-tag">Pasta</span></div>
+          <div class="rest-meta"><span>★ 4.9</span><span>🕐 18–25 min</span><span>🛵 Free delivery</span></div>
+        </div>
+      </div>
+      <div class="rest-card">
+        <div class="rest-banner" style="background:linear-gradient(135deg,#001500,#002600);">🍔<div class="rest-open">Open Now</div></div>
+        <div class="rest-body">
+          <div class="rest-name">The Burger Lab</div>
+          <div class="rest-tags"><span class="rest-tag">American</span><span class="rest-tag">Burgers</span><span class="rest-tag">Fries</span></div>
+          <div class="rest-meta"><span>★ 4.8</span><span>🕐 15–20 min</span><span>🛵 $1.99</span></div>
+        </div>
+      </div>
+      <div class="rest-card">
+        <div class="rest-banner" style="background:linear-gradient(135deg,#000a1a,#00112e);">🍣<div class="rest-open">Open Now</div></div>
+        <div class="rest-body">
+          <div class="rest-name">Sakura Sushi House</div>
+          <div class="rest-tags"><span class="rest-tag">Japanese</span><span class="rest-tag">Sushi</span><span class="rest-tag">Ramen</span></div>
+          <div class="rest-meta"><span>★ 4.7</span><span>🕐 25–35 min</span><span>🛵 Free delivery</span></div>
+        </div>
+      </div>
+      <div class="rest-card">
+        <div class="rest-banner" style="background:linear-gradient(135deg,#1a1000,#2e1c00);">🌮<div class="rest-open">Open Now</div></div>
+        <div class="rest-body">
+          <div class="rest-name">El Fuego Taqueria</div>
+          <div class="rest-tags"><span class="rest-tag">Mexican</span><span class="rest-tag">Tacos</span><span class="rest-tag">Burritos</span></div>
+          <div class="rest-meta"><span>★ 4.8</span><span>🕐 12–18 min</span><span>🛵 Free delivery</span></div>
+        </div>
+      </div>
+      <div class="rest-card">
+        <div class="rest-banner" style="background:linear-gradient(135deg,#0d001a,#1a0030);">🍛<div class="rest-open">Open Now</div></div>
+        <div class="rest-body">
+          <div class="rest-name">Spice Garden Indian</div>
+          <div class="rest-tags"><span class="rest-tag">Indian</span><span class="rest-tag">Curry</span><span class="rest-tag">Biryani</span></div>
+          <div class="rest-meta"><span>★ 4.9</span><span>🕐 20–30 min</span><span>🛵 $0.99</span></div>
+        </div>
+      </div>
+      <div class="rest-card">
+        <div class="rest-banner" style="background:linear-gradient(135deg,#001a15,#002d24);">🍜<div class="rest-open">Open Now</div></div>
+        <div class="rest-body">
+          <div class="rest-name">Pho Saigon Noodles</div>
+          <div class="rest-tags"><span class="rest-tag">Vietnamese</span><span class="rest-tag">Pho</span><span class="rest-tag">Noodles</span></div>
+          <div class="rest-meta"><span>★ 4.7</span><span>🕐 18–22 min</span><span>🛵 Free delivery</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="offers" id="offers">
+    <div class="section-label">Limited Deals</div>
+    <h2 class="section-title reveal">Today's Best Offers</h2>
+    <p class="section-sub reveal">Don't miss these time-limited deals — updated every day.</p>
+    <div class="offers-grid reveal">
+      <div class="offer-card orange">
+        <div class="offer-icon">🎁</div>
+        <div class="offer-tag">New User</div>
+        <div class="offer-title">50% Off<br/>First Order</div>
+        <div class="offer-desc">Welcome to QuickBite! Your first order is on us (up to $10 off).</div>
+        <div class="offer-code">WELCOME50</div>
+        <div class="offer-bg-emoji">🛵</div>
+      </div>
+      <div class="offer-card dark">
+        <div class="offer-icon">🆓</div>
+        <div class="offer-tag">Weekend Only</div>
+        <div class="offer-title">Free Delivery<br/>All Weekend</div>
+        <div class="offer-desc">No delivery fees Saturday & Sunday on any order over $15.</div>
+        <div class="offer-code">FREEDEL</div>
+        <div class="offer-bg-emoji">🍕</div>
+      </div>
+      <div class="offer-card gold">
+        <div class="offer-icon">⭐</div>
+        <div class="offer-tag">Members Only</div>
+        <div class="offer-title">20% Off<br/>Every Order</div>
+        <div class="offer-desc">Join QuickBite Premium and save 20% on every single order, forever.</div>
+        <div class="offer-code">PREMIUM20</div>
+        <div class="offer-bg-emoji">👑</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP DOWNLOAD -->
+  <section id="app" style="background:var(--bg3);">
+    <div class="bg-grid"></div>
+    <div class="app-section">
+      <div class="app-content reveal">
+        <div class="section-label">Mobile App</div>
+        <h2 class="section-title">Order Faster<br/>with the App</h2>
+        <p class="section-sub" style="margin-bottom:1.5rem;">Real-time tracking, exclusive app-only deals, and one-tap reordering. Your favorite food, always one tap away.</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.7rem;margin-bottom:2rem;">
+          <li style="display:flex;align-items:center;gap:0.7rem;font-size:0.9rem;color:var(--muted);">
+            <span style="color:var(--green);font-size:1rem;">✓</span> Live GPS order tracking
+          </li>
+          <li style="display:flex;align-items:center;gap:0.7rem;font-size:0.9rem;color:var(--muted);">
+            <span style="color:var(--green);font-size:1rem;">✓</span> Exclusive in-app discounts
+          </li>
+          <li style="display:flex;align-items:center;gap:0.7rem;font-size:0.9rem;color:var(--muted);">
+            <span style="color:var(--green);font-size:1rem;">✓</span> Save favorites & reorder in one tap
+          </li>
+          <li style="display:flex;align-items:center;gap:0.7rem;font-size:0.9rem;color:var(--muted);">
+            <span style="color:var(--green);font-size:1rem;">✓</span> 24/7 live chat support
+          </li>
+        </ul>
+        <div class="app-store-btns">
+          <a href="#" class="store-btn">
+            <div class="store-icon">🍎</div>
+            <div>
+              <div class="store-text-sub">Download on the</div>
+              <div class="store-text-main">App Store</div>
+            </div>
+          </a>
+          <a href="#" class="store-btn">
+            <div class="store-icon">▶️</div>
+            <div>
+              <div class="store-text-sub">Get it on</div>
+              <div class="store-text-main">Google Play</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="app-visual reveal">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;">Good evening 👋</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:0.8rem;">What are you craving?</div>
+            <div style="background:rgba(255,255,255,0.05);border-radius:10px;padding:0.6rem 0.8rem;font-size:0.7rem;color:var(--muted);margin-bottom:0.8rem;">🔍 Search dishes or restaurants...</div>
+            <div class="phone-row">
+              <div class="phone-dot" style="background:linear-gradient(135deg,#ff5c1a,#ff9a56);font-size:1rem;display:flex;align-items:center;justify-content:center;">🍕</div>
+              <div class="phone-lines">
+                <div class="phone-line"></div>
+                <div class="phone-line short"></div>
+              </div>
+              <div style="color:var(--accent);font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;">$14</div>
+            </div>
+            <div class="phone-row">
+              <div class="phone-dot" style="background:linear-gradient(135deg,#004d00,#00780a);font-size:1rem;display:flex;align-items:center;justify-content:center;">🍔</div>
+              <div class="phone-lines">
+                <div class="phone-line"></div>
+                <div class="phone-line short"></div>
+              </div>
+              <div style="color:var(--accent);font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;">$17</div>
+            </div>
+            <div class="phone-row">
+              <div class="phone-dot" style="background:linear-gradient(135deg,#00001a,#000033);font-size:1rem;display:flex;align-items:center;justify-content:center;">🍣</div>
+              <div class="phone-lines">
+                <div class="phone-line"></div>
+                <div class="phone-line short"></div>
+              </div>
+              <div style="color:var(--accent);font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;">$22</div>
+            </div>
+            <div class="phone-cta-bar">🛵 Track My Order — 8 min away</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Quick<span>Bite</span></span>
+        <p>Bringing the best food from your favorite local restaurants straight to your door — fast, fresh, and always on time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For Restaurants</h4>
+        <ul>
+          <li><a href="#">Partner With Us</a></li>
+          <li><a href="#">Restaurant Dashboard</a></li>
+          <li><a href="#">Merchant Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 QuickBite Inc. All rights reserved.</p>
+      <div class="social-links">
+        <div class="social-btn">𝕏</div>
+        <div class="social-btn">📸</div>
+        <div class="social-btn">📘</div>
+        <div class="social-btn">▶</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      setTimeout(() => {
+        ring.style.left = e.clientX + 'px';
+        ring.style.top = e.clientY + 'px';
+      }, 60);
+    });
+    document.querySelectorAll('button, a, .cat-card, .dish-card, .rest-card, .offer-card, .store-btn, .social-btn').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '20px'; cursor.style.height = '20px';
+        ring.style.width = '54px'; ring.style.height = '54px'; ring.style.opacity = '0.8';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '12px'; cursor.style.height = '12px';
+        ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.5';
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Add to cart feedback
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.textContent = '✓';
+        this.style.background = 'var(--green)';
+        setTimeout(() => {
+          this.textContent = '+';
+          this.style.background = '';
+        }, 1200);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu – QuickBite Food Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">Quick<span>Bite</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="track.html">Track Order</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="order-btn" onclick="window.location.href='contact.html'">Order Now</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="menu-hero">
+  <p class="section-tag">Over 100+ Dishes</p>
+  <h1>Our <span style="color:var(--primary)">Menu</span></h1>
+  <p>Fresh, tasty, and delivered fast — pick your favorites!</p>
+</section>
+
+<!-- FILTERS -->
+<section class="menu-filters">
+  <div class="container">
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+      <button class="filter-btn" onclick="filterMenu('pizza', this)">🍕 Pizza</button>
+      <button class="filter-btn" onclick="filterMenu('burger', this)">🍔 Burgers</button>
+      <button class="filter-btn" onclick="filterMenu('desi', this)">🍱 Desi Food</button>
+      <button class="filter-btn" onclick="filterMenu('chinese', this)">🍜 Chinese</button>
+      <button class="filter-btn" onclick="filterMenu('dessert', this)">🍰 Desserts</button>
+      <button class="filter-btn" onclick="filterMenu('drink', this)">🥤 Drinks</button>
+    </div>
+  </div>
+</section>
+
+<!-- MENU GRID -->
+<section class="section-pad alt-bg">
+  <div class="container">
+    <div class="menu-grid" id="menuGrid">
+
+      <!-- PIZZA -->
+      <div class="food-card" data-cat="pizza">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" alt="Margherita Pizza"/></div>
+        <div class="food-info">
+          <span class="food-tag">Pizza</span>
+          <h3>Margherita Pizza</h3>
+          <div class="food-meta"><span><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-clock"></i> 25 min</span></div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Classic tomato base with fresh mozzarella and basil.</p>
+          <div class="food-footer"><p class="price">Rs. 850</p><button class="add-btn" onclick="addToCart(this)"><i class="fas fa-plus"></i></button></div>
+        </div>
+      </div>
+
+      <div class="food-card" data-cat="pizza">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1528137871618-79d2761e3fd5?w=400&q=80" alt="BBQ Chicken Pizza"/></div>
+        <div class="food-info">
+          <span class="food-tag">Pizza</span>
+          <h3>BBQ Chicken Pizza</h3>
+          <div class="food-meta"><span><i class="fas fa-star"></i> 4.7</span><span><i class="fas fa-clock"></i> 30 min</span></div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Smoky BBQ sauce, grilled chicken, and caramelized onions.</p>
+          <div class="food-footer"><p class="price">Rs. 1100</p><button class="add-btn" onclick="addToCart(this)"><i class="fas fa-plus"></i></button></div>
+        </div>
+      </div>
+
+      <!-- BURGER -->
+      <div class="food-card" data-cat="burger">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Smash Burger"/></div>
+        <div class="food-info">
+          <span class="food-tag">Burger</span>
+          <h3>Classic Smash Burger</h3>
+          <div class="food-meta"><span><i class="fas fa-star"></i> 4.9</span><span><i class="fas fa-clock"></i> 20 min</span></div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Double patty, special sauce, lettuce & pickles.</p>
+          <div class="food-footer"><p class="price">Rs. 650</p><button class="add-btn" onclick="addToCart(this)"><i class="fas fa-plus"></i></button></div>
+        </div>
+      </div>
+
+      <div class="food-card" data-cat="burger">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80" alt="Zinger Burger"/></div>
+        <div class="food-info">
+          <span class="food-tag">Burger</span>
+          <h3>Zinger Burger</h3>
+          <div class="food-meta"><span><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-clock"></i> 20 min</span></div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Crispy fried chicken, coleslaw, spicy mayo in a brioche bun.</p>
+          <div class="food-footer"><p class="price">Rs. 700</p><button class="add-btn" onclick="addToCart(this)"><i class="fas fa-plus"></i></button></div>
+        </div>
+      </div>
+
+      <!-- DESI -->
+      <div class="food-card" data-cat="desi">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&q=80" alt="Chicken Biryani"/></div>
+        <div class="food-info">
+          <span class="food-tag">Desi</span>
+          <h3>Chicken Biryani</h3>
+          <div class="food-meta"><span><i class="fas fa-star"></i> 4.9</span><span><i class="fas fa-clock"></i> 30 min</span></div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Aromatic basmati rice cooked with tender chicken and spices.</p>
+          <div class="food-footer"><p class="price">Rs. 500</p><button class="add-btn" onclick="addToCart(this)"><i class="fas fa-plus"></i></button></div>
+        </div>
+      </div>
+
+      <div class="food-card" data-cat="desi">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=400&q=80" alt="Karahi"/></div>
+        <div class="food-info">
+          <span class="food-tag">Desi</span>
+          <h3>Chicken Karahi</h3>
+          <div class="food-meta"><span><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-clock"></i> 35 min</span></div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Rich tomato-based karahi with ginger and green chilies.</p>
+          <div class="food-footer"><p class="price">Rs. 900</p><button class="add-btn" onclick="addToCart(this)"><i class="fas fa-plus"></i></button></div>
+        </div>
+      </div>
+
+      <!-- CHINESE -->
+      <div class="food-card" data-cat="chinese">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&q=80" alt="Fried Rice"/></div>
+        <div class="food-info">
+          <span class="food-tag">Chinese</span>
+          <h3>Chicken Fried Rice</h3>
+          <div class="food-meta"><span><i class="fas fa-star"></i> 4.6</span><span><i class="fas fa-clock"></i> 25 min</span></div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Wok-tossed rice with chicken, veggies, and soy sauce.</p>
+          <div class="food-footer"><p class="price">Rs. 450</p><button class="add-btn" onclick="addToCart(this)"><i class="fas fa-plus"></i></button></div>
+        </div>
+      </div>
+
+      <div class="food-card" data-cat="chinese">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&q=80" alt="Noodles"/></div>
+        <div class="food-info">
+          <span class="food-tag">Chinese</span>
+          <h3>Chow Mein Noodles</h3>
+          <div class="food-meta"><span><i class="fas fa-star"></i> 4.5</span><span><i class="fas fa-clock"></i> 20 min</span></div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Stir-fried noodles with chicken and crispy vegetables.</p>
+          <div class="food-footer"><p class="price">Rs. 400</p><button class="add-btn" onclick="addToCart(this)"><i class="fas fa-plus"></i></button></div>
+        </div>
+      </div>
+
+      <!-- DESSERT -->
+      <div class="food-card" data-cat="dessert">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80" alt="Gulab Jamun"/></div>
+        <div class="food-info">
+          <span class="food-tag">Dessert</span>
+          <h3>Gulab Jamun</h3>
+          <div class="food-meta"><span><i class="fas fa-star"></i> 4.9</span><span><i class="fas fa-clock"></i> 15 min</span></div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Soft milk-solid dumplings soaked in rose-flavored sugar syrup.</p>
+          <div class="food-footer"><p class="price">Rs. 200</p><button class="add-btn" onclick="addToCart(this)"><i class="fas fa-plus"></i></button></div>
+        </div>
+      </div>
+
+      <!-- DRINK -->
+      <div class="food-card" data-cat="drink">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80" alt="Mango Lassi"/></div>
+        <div class="food-info">
+          <span class="food-tag">Drink</span>
+          <h3>Mango Lassi</h3>
+          <div class="food-meta"><span><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-clock"></i> 10 min</span></div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Creamy yogurt blended with fresh mango and a hint of cardamom.</p>
+          <div class="food-footer"><p class="price">Rs. 250</p><button class="add-btn" onclick="addToCart(this)"><i class="fas fa-plus"></i></button></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CART TOAST -->
+    <div id="cartToast" class="cart-toast" style="display:none;position:fixed;bottom:30px;right:30px;background:var(--primary);color:#fff;padding:14px 24px;border-radius:50px;font-weight:600;box-shadow:0 8px 30px rgba(230,57,70,0.3);z-index:9999;animation:fadeInUp 0.4s ease;">
+      <i class="fas fa-check-circle"></i> Added to cart!
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Quick<span>Bite</span></a>
+        <p>Hot food, fast delivery. Serving Rawalpindi with love since 2024.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Rawalpindi, Pakistan</p>
+        <p><i class="fas fa-phone"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> aleyyykazmixx@gmail.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 QuickBite. Developed by <strong>Syed Lutf E Ali Kazmi</strong> | Rawalpindi</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
